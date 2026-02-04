@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício Final - Avaliação (Ecommerce)</title>
+</head>
+<body>
+    <script>
+        class Product {
+            constructor(productName, productPrice, productId) {
+            this.name = productName;
+            this.price = productPrice;
+            this.id = productId;
+            }
+        }
+
+        class Ecommerce {
+            constructor() {
+                this.list = [];
+                this.cart = [];
+            }   
+
+            // addProduct: aceita um produto e o adicione à lista de produtos;
+            addProduct(product) {
+                this.list.push(product);
+                return `${product.name} was added to your wishlist.`
+            }
+
+            // setProductPrice:
+               // ■ Aceita 2 parametros: productId e price;
+               // ■ Deve actualizar o produto com o preço novo (price)
+            setProductPrice(productId, price) {
+                const foundItem = this.list.find(item => item.id === productId);
+                if (foundItem) {
+                    foundItem.price = price;
+                    return `This price was updated successfully!`
+                } else {
+                    return `This product (${productId}) can't be found.`
+                }
+            }
+
+            // getAllProducts: devolve a lista de todos os produtos;
+            getAllProducts() {
+                return this.list.map(product => product);
+            }
+
+            // getAllProductsNames: devolve uma string com todos os nomes dos produtos, separados por ponto e virgula “;” ;
+            getAllProductsNames() {
+                return this.list.map(product => product.name).join('; ');
+            }
+            
+            // getProductById: aceita um id de produto e devolve esse produto; (.getElementById ou .querySelector ???)
+            getProductById(productId) {
+                return this.list.find(product => product.id === productId);
+            }
+
+
+            // getProductsByPrice:
+                //■ aceita 2 parametros: initialPrice e finalPrice
+                //■ Devolve os produtos que sejam iguais ou superiores a initialPrice e menores ou iguais a finalPrice;
+            getProductsByPrice(initialPrice, finalPrice) {
+                return this.list.filter((product) => product.price >= initialPrice && product.price <= finalPrice);
+            }
+
+            // addProductToCart: aceita um produto e adiciona esse produto ao carrinho de compras;
+            addProductToCart(product) {
+                this.cart.push(product);
+                return `${product.name} was added to your cart.`
+            }
+
+            // getCart: devolve a lista de produtos do carrinho de compras;
+            getCart() {
+                return this.cart.map(product => product);
+            }
+
+            //getCartTotalPrice: devolve a soma de todos os produtos do carrinho;
+            getCartTotalPrice() {
+                const sumUp = this.cart.reduce(
+                    (accumulator, currentValue) => accumulator + currentValue.price, 0
+                );
+                return sumUp + '€';
+            }
+
+        }
+
+    // const product1 = new Product('shirt', 23, 1);
+    // const fashionStore = new Ecommerce();
+    </script>
+</body>
+</html>
